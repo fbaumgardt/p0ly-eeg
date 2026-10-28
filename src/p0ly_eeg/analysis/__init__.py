@@ -5,6 +5,14 @@ Each analysis domain lives in its own submodule. All functions are pure
 [[SCHEMA]] §1.
 """
 
+from p0ly_eeg.analysis.bycycle import (
+    ASSIGNMENT_STATUSES,
+    assign_cycle_conditions,
+    bycycle_raw,
+    cycle_assignment_counts,
+    group_cycle_summaries,
+    summarize_cycles,
+)
 from p0ly_eeg.analysis.cfc import (
     CFCContrastResult,
     CFCMap,
@@ -75,6 +83,7 @@ from p0ly_eeg.analysis.variability import (
 )
 
 __all__ = [
+    "ASSIGNMENT_STATUSES",
     "AperiodicFit",
     "CFCMap",
     "CFCContrastResult",
@@ -90,6 +99,7 @@ __all__ = [
     "SubjectCFCResult",
     "GroupVariabilityResult",
     "VariabilityResult",
+    "assign_cycle_conditions",
     "average_epochs",
     "average_power",
     "average_spectrum",
@@ -97,16 +107,19 @@ __all__ = [
     "band_powers",
     "cfc_condition_contrast",
     "estimate_cfc",
+    "bycycle_raw",
     "freq_grid",
     "decode_epochs",
     "difference_connectivity",
     "cluster_permutation_1samp",
+    "cycle_assignment_counts",
     "eeg_adjacency",
     "evoked_difference",
     "fit_aperiodic",
     "fit_aperiodic_channels",
     "grand_average",
     "group_decoding",
+    "group_cycle_summaries",
     "group_erp",
     "group_connectivity",
     "group_cfc",
@@ -122,6 +135,7 @@ __all__ = [
     "psd_raw",
     "regression_epochs",
     "spectral_connectivity",
+    "summarize_cycles",
     "tfr_cluster_permutation",
     "tfr_difference",
     "tfr_epochs",

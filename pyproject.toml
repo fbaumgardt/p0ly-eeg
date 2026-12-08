@@ -8,6 +8,9 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    # US-028: bycycle 1.2.0 breaks on pandas >= 3 (bycycle-tools/bycycle#167).
+    # Patched fork until upstream releases the fix; then pin the release.
+    "bycycle @ git+https://github.com/fbaumgardt/bycycle@545f8e07b3f4f4e57236e6785279b20384d0e718",
     "mne>=1.12.1",
     "mne-bids>=0.16",
     "mne-connectivity>=0.9.0",

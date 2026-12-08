@@ -8,17 +8,18 @@ Design (recorded in ``scrum/01_Backlog/US-028_bycycle-waveforms.md``):
   ``epochs.events`` / ``epochs.times`` / ``epochs.metadata`` and never touches
   epoch voltage, so cycles are never computed on an epoch-concatenated
   surrogate.
-- **Dependency preflight** (2026-10-28, NumPy 2.4.6). PyPI ``bycycle`` 1.2.0 is
-  the newest release; upstream ``main`` (HEAD ``10a6af16acd1``, 2026-09-16)
-  contains *no source change* since 1.2.0 — its whole compatibility story is
-  the ``pandas<3`` cap added in PR #166. The recorded NumPy-2 failure is
-  ``bycycle/burst/cycle.py`` writing ``is_burst[0] = False`` into the array
-  returned by ``Series.to_numpy()``: pandas >= 3 (copy-on-write, always on)
-  hands back a read-only view, so the assignment raises ``ValueError:
-  assignment destination is read-only``. The project therefore pins
-  ``bycycle==1.2.0`` **and** requires ``pandas<3`` (verified working:
-  numpy 2.4.6 + pandas 2.3.3 + bycycle 1.2.0). Do not monkeypatch bycycle;
-  drop the ``pandas<3`` cap once upstream fixes issue #167.
+- **Dependency** (2026-12-08). PyPI ``bycycle`` 1.2.0 (newest release; upstream
+  ``main`` unchanged since) is incompatible with pandas >= 3 copy-on-write:
+  ``bycycle/burst/cycle.py`` writes ``is_burst[0] = False`` into the read-only
+  array returned by ``Series.to_numpy()`` (``ValueError: assignment destination
+  is read-only``) for ``burst_method="cycles"``, and ``recompute_edge`` uses
+  chained assignment that silently writes nothing. Upstream tracks this as
+  issue #167 and capped ``pandas<3`` in PR #166. The project depends on a
+  patched fork (``fbaumgardt/bycycle`` ``main``, commit
+  ``545f8e07b3f4``: ``to_numpy(copy=True)`` + ``.loc`` assignment); the read-only
+  array is created inside bycycle, so no caller-side copy can avoid it. Do not
+  monkeypatch bycycle; switch back to a PyPI pin once upstream releases the
+  fix.
 - **API orientation** (verified against the pinned build):
   ``bycycle.group.compute_features_2d(sigs, fs, f_range,
   compute_features_kwargs=..., axis=0, n_jobs=1)`` is the vectorized entry

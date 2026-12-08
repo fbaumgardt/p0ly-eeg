@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "bycycle==1.2.0",
+    # US-028: bycycle 1.2.0 breaks on pandas >= 3 (bycycle-tools/bycycle#167).
+    # Patched fork until upstream releases the fix; then pin the release.
+    "bycycle @ git+https://github.com/fbaumgardt/bycycle@545f8e07b3f4f4e57236e6785279b20384d0e718",
     "mne>=1.12.1",
     "mne-bids>=0.16",
     "mne-connectivity>=0.9.0",
@@ -16,7 +18,7 @@ dependencies = [
     "networkx>=3.7",
     "numpy>=2.4.6",
     "onnxruntime>=1.26.0",
-    "pandas>=2.3.3,<3",
+    "pandas>=3.0.3",
     "pyyaml>=6.0",
     "scikit-learn>=1.9.0",
     "scipy>=1.17.1",
@@ -32,7 +34,7 @@ build-backend = "uv_build"
 dev = [
     "hypothesis>=6.152.9",
     "mypy>=1.15.0",
-    "pandas-stubs<3",
+    "pandas-stubs",
     "pre-commit>=4.0.0",
     "pybv>=0.7",
     "pytest>=9.0.3",
